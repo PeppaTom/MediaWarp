@@ -19,10 +19,13 @@ RUN go mod download && \
     -o MediaWarp
 
 FROM alpine:latest
+COPY --from=builder /usr/share/zoneinfo/Asia/Shanghai /usr/share/zoneinfo/Asia/Shanghai
+RUN cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
+    echo "Asia/Shanghai" > /etc/timezone
 COPY --from=builder /builder/MediaWarp /MediaWarp
 
 RUN chmod +x /MediaWarp
 
 EXPOSE 9000
-VOLUME ["/etc/localtime", "/etc/timezone", "/config", "/logs", "/custom"]
+VOLUME ["/config", "/logs", "/custom"]
 ENTRYPOINT ["/MediaWarp"]
