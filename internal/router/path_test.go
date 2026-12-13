@@ -16,6 +16,10 @@ func TestCleanRequestPath(t *testing.T) {
 		{"//Videos/7750/stream", "/Videos/7750/stream"},
 		{"/emby//Items/5880/PlaybackInfo", "/emby/Items/5880/PlaybackInfo"},
 		{"//web/modules/htmlvideoplayer/basehtmlplayer.js", "/web/modules/htmlvideoplayer/basehtmlplayer.js"},
+		// 入参是已解码的 URL.Path：多字节字符、非法 UTF-8 字节和字面量 %20 都按字节原样复制
+		{"//emby/电影/5880/stream", "/emby/电影/5880/stream"},
+		{"//emby/\xff\xfe/5880/stream", "/emby/\xff\xfe/5880/stream"},
+		{"//emby/a%20b/5880/stream", "/emby/a%20b/5880/stream"},
 		{"/v/api/v1/stream", "/v/api/v1/stream"},
 		{"/", "/"},
 		{"", ""},
