@@ -12,7 +12,7 @@ func TestCleanRequestPath(t *testing.T) {
 		want string
 	}{
 		{"//emby/videos/5880/stream", "/emby/videos/5880/stream"}, // Emby for Kodi 插件产生的双斜杠路径
-		{"/emby/videos/5880/stream", "/emby/videos/5880/stream"},   // 单斜杠路径保持不变
+		{"/emby/videos/5880/stream", "/emby/videos/5880/stream"},  // 单斜杠路径保持不变
 		{"//Videos/7750/stream", "/Videos/7750/stream"},
 		{"/emby//Items/5880/PlaybackInfo", "/emby/Items/5880/PlaybackInfo"},
 		{"//web/modules/htmlvideoplayer/basehtmlplayer.js", "/web/modules/htmlvideoplayer/basehtmlplayer.js"},
