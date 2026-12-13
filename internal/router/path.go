@@ -14,15 +14,9 @@ func cleanRequestPath(path string) string {
 	}
 	var b strings.Builder
 	b.Grow(len(path))
-	lastSlash := false
-	for i := 0; i < len(path); i++ {
-		if path[i] == '/' {
-			if lastSlash {
-				continue
-			}
-			lastSlash = true
-		} else {
-			lastSlash = false
+	for i := range len(path) {
+		if path[i] == '/' && i > 0 && path[i-1] == '/' {
+			continue
 		}
 		b.WriteByte(path[i])
 	}
